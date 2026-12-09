@@ -271,7 +271,7 @@ a[href="/tag/private"]{
 
 /* ===== Bindu card text  ===== */
 
-.bindu-card a
+.bindu-card #rendered-content a
 {
   color: #812911;
 }
