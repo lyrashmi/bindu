@@ -76,7 +76,7 @@
         <div class="tab-pane fade show active" id="content-pane" role="tabpanel" aria-labelledby="content-tab">
           <div class="row">
             <div class="col-12">
-              <div class="card card-body mb-4">
+              <div class="card card-body mb-4 bindu-card">
                 <div class="top-section">
                   {% if tags %}
                     {% for tag in tags %}
@@ -259,7 +259,7 @@
                 {% if forwardlinks %}
                   <ul class="links-list">
                     {% for link in forwardlinks %}
-                      <li><a href="{{ url_for('bindu', bindu_name=link) }}">{{ link }}</a></li>
+                      <li><a class="bindu_lnik" href="{{ url_for('bindu', bindu_name=link) }}">{{ link }}</a></li>
                     {% endfor %}
                   </ul>
                 {% else %}

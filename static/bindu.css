@@ -198,6 +198,10 @@ body {
   align-items: center;
   justify-content: center;
 }
+a[href="/tag/private"]{
+        background-color: blue !important;
+        color: white !important;
+}
 
 #graph {
   width: 100%;
@@ -263,6 +267,13 @@ body {
 .link-autocomplete-item.highlighted {
   background: var(--spiritual-blue);
   color: #fff;
+}
+
+/* ===== Bindu card text  ===== */
+
+.bindu-card a
+{
+  color: #812911;
 }
 
 /* ===== Mandala intro text  ===== */
