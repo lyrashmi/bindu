@@ -9,3 +9,7 @@
         const saved = localStorage.getItem("theme") || "light";
         document.documentElement.setAttribute("data-theme", saved);
       });
+      
+      function stripDiacritics(text) {
+          return text.normalize('NFKD').replace(/\p{Diacritic}/gu, '');
+        }

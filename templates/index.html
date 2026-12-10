@@ -12,6 +12,7 @@
 
 const allNotes = {{ notes_json | safe }};
 const orphanBindus = {{ orphan_bindus_json | safe }};
+const featured_concepts = {{featured_concepts | tojson}};
 </script>
 
 {% endblock %}

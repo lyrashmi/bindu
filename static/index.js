@@ -11,8 +11,7 @@
       // Initialize featured and all concepts on page load
       function initializePage() {
         // Show featured concepts (specific selection)
-        const featured = ['the three orders of śākta practice: durgā, āmnāya, mahāvidyā', 'vyomavyāpin mantra - practical and philosophical considerations'];
-        displayConcepts(featured, featuredGrid);
+        displayConcepts(featured_concepts, featuredGrid);
 
         // Show all concepts
         displayConcepts(allNotes, allConceptsGrid);
@@ -25,10 +24,6 @@
           container.appendChild(card);
         });
       }
-
-      function stripDiacritics(text) {
-          return text.normalize('NFKD').replace(/\p{Diacritic}/gu, '');
-        }
 
       const searchIndex = allNotes.map(note => ({
           note,

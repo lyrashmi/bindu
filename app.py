@@ -25,7 +25,8 @@ INDEX_UPDATE_INTERVAL = 60  # seconds
 DEFAULT_SETTINGS = {
     "accepting_registrations": False,
     "private_tag_enabled": True,
-    "all_private": False
+    "all_private": False,
+    "featured_concepts": []
 }
 
 def get_settings():
@@ -47,6 +48,7 @@ def get_settings():
 
 def save_settings(settings):
     """Save settings to settings.json."""
+    print(settings)
     with open(SETTINGS_PATH, 'w', encoding='utf-8') as f:
         json.dump(settings, f, indent=2)
 
@@ -55,7 +57,6 @@ note_map = {}       # note identifier (normalized lowercase) -> full path to .md
 public_note_map = {} # same as note_map but only for notes that are meant to be public
 backlinks_map = {}  # note identifier -> list of notes that link here
 link_graph = {}     # note identifier -> list of notes this note links to
-
 file_index = {}     # normalized filename -> relative path inside vault (for images, etc.)
 
 def normalize_unicode(text):
@@ -267,8 +268,8 @@ def index():
             if not has_backlinks and not has_forwardlinks:
                 orphan_bindus.append(note)
     orphan_bindus_json = json.dumps(orphan_bindus)
-    
-    return render_template('index.html', notes=notes, notes_json=notes_json, orphan_bindus_json=orphan_bindus_json)
+
+    return render_template('index.html', notes=notes, notes_json=notes_json, orphan_bindus_json=orphan_bindus_json, featured_concepts=settings.get('featured_concepts'))
 
 def extract_tags_from_content(content):
     return re.findall(r'(?<!\w)#([\w/-]+)', content)
@@ -534,17 +535,20 @@ def admin_settings():
     
     if request.method == 'POST':
         # Update settings from form
+        print(request.form)
         settings['accepting_registrations'] = 'accepting_registrations' in request.form
         settings['private_tag_enabled'] = 'private_tag_enabled' in request.form
         settings['all_private'] = 'all_private' in request.form
+        settings['all_private'] = 'all_private' in request.form
+        settings['featured_concepts'] = request.form.getlist('featured_concepts')
         save_settings(settings)
         flash('Settings saved successfully.', 'success')
         return redirect(url_for('admin_settings'))
     
     # Generate registration URL for copying
     registration_url = url_for('register', _external=True)
-    
-    return render_template('admin_settings.html', settings=settings, registration_url=registration_url)
+    print (settings)
+    return render_template('admin_settings.html', settings=settings, registration_url=registration_url, public_note_map=public_note_map)
 
 
 @app.route('/notes_entries/<path:filename>')
